@@ -37,3 +37,26 @@ C:\Users\aegan\Documents\NDS203 - Assesment 2\C# Chat Application - Current\C# C
 C:\Users\aegan\Documents\NDS203 - Assesment 2\C# Chat Application - Current\C# Chat Application\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.dll
 C:\Users\aegan\Documents\NDS203 - Assesment 2\C# Chat Application - Current\C# Chat Application\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.pdb
 C:\Users\aegan\Documents\NDS203 - Assesment 2\C# Chat Application - Current\C# Chat Application\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.genruntimeconfig.cache
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.exe
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.deps.json
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.runtimeconfig.json
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.runtimeconfig.dev.json
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\Windows Forms core chat.pdb
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\System.Data.SQLite.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\runtimes\linux-x64\native\SQLite.Interop.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\runtimes\osx-x64\native\SQLite.Interop.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\runtimes\win-x64\native\SQLite.Interop.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\bin\Debug\netcoreapp3.1\runtimes\win-x86\native\SQLite.Interop.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.csproj.AssemblyReference.cache
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows_Forms_Chat.Form1.resources
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.csproj.GenerateResource.cache
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.AssemblyInfoInputs.cache
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.AssemblyInfo.cs
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.csproj.CoreCompileInputs.cache
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.sourcelink.json
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows .38B99F9B.Up2Date
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.dll
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.pdb
+C:\Users\aegan\Documents\University Programming Projects\C-Chat-Application-Extension\Windows Forms core chat\obj\Debug\netcoreapp3.1\Windows Forms core chat.genruntimeconfig.cache

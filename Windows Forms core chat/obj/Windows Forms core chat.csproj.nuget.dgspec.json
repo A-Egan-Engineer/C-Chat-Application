@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\Windows Forms core chat.csproj": {}
+    "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\Windows Forms core chat.csproj": {}
   },
   "projects": {
-    "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\Windows Forms core chat.csproj": {
+    "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\Windows Forms core chat.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\Windows Forms core chat.csproj",
+        "projectUniqueName": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\Windows Forms core chat.csproj",
         "projectName": "Windows Forms core chat",
-        "projectPath": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\Windows Forms core chat.csproj",
+        "projectPath": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\Windows Forms core chat.csproj",
         "packagesPath": "C:\\Users\\aegan\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\obj\\",
+        "outputPath": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\aegan\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -45,6 +45,12 @@
         "netcoreapp3.1": {
           "framework": "netcoreapp3.1",
           "targetAlias": "netcoreapp3.1",
+          "dependencies": {
+            "System.Data.SQLite.Core": {
+              "target": "Package",
+              "version": "[1.0.119, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

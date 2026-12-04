@@ -1,14 +1,14 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\",
+  "WorkspaceRootPath": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|c:\\users\\aegan\\documents\\nds203 - assesment 2\\c# chat application - current\\c# chat application\\windows forms core chat\\tcpchatserver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|c:\\users\\aegan\\documents\\university programming projects\\c-chat-application-extension\\windows forms core chat\\tcpchatserver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|solutionrelative:windows forms core chat\\tcpchatserver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|c:\\users\\aegan\\documents\\nds203 - assesment 2\\c# chat application - current\\c# chat application\\windows forms core chat\\chat application instructions.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
-      "RelativeMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|solutionrelative:windows forms core chat\\chat application instructions.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+      "AbsoluteMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|c:\\users\\aegan\\documents\\university programming projects\\c-chat-application-extension\\windows forms core chat\\windows forms core chat.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B8333D53-CBB6-444E-9CE3-19E9F7B85716}|Windows Forms core chat\\Windows Forms core chat.csproj|solutionrelative:windows forms core chat\\windows forms core chat.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +18,32 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Chat Application Instructions.md",
-              "DocumentMoniker": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\Chat Application Instructions.md",
-              "RelativeDocumentMoniker": "Windows Forms core chat\\Chat Application Instructions.md",
-              "ToolTip": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\Chat Application Instructions.md",
-              "RelativeToolTip": "Windows Forms core chat\\Chat Application Instructions.md",
-              "ViewState": "AgIAAHUAAAAAAAAAAAAAAJMAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-11-15T07:59:27.552Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "TCPChatServer.cs",
-              "DocumentMoniker": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\TCPChatServer.cs",
+              "DocumentMoniker": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\TCPChatServer.cs",
               "RelativeDocumentMoniker": "Windows Forms core chat\\TCPChatServer.cs",
-              "ToolTip": "C:\\Users\\aegan\\Documents\\NDS203 - Assesment 2\\C# Chat Application - Current\\C# Chat Application\\Windows Forms core chat\\TCPChatServer.cs",
+              "ToolTip": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\TCPChatServer.cs",
               "RelativeToolTip": "Windows Forms core chat\\TCPChatServer.cs",
-              "ViewState": "AgIAAEgBAAAAAAAAAAAMwFYBAAB/AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-29T08:36:49.865Z",
+              "WhenOpened": "2026-12-04T12:23:26.922Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Windows Forms core chat",
+              "DocumentMoniker": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\Windows Forms core chat.csproj",
+              "RelativeDocumentMoniker": "Windows Forms core chat\\Windows Forms core chat.csproj",
+              "ToolTip": "C:\\Users\\aegan\\Documents\\University Programming Projects\\C-Chat-Application-Extension\\Windows Forms core chat\\Windows Forms core chat.csproj*",
+              "RelativeToolTip": "Windows Forms core chat\\Windows Forms core chat.csproj*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-04T12:21:56.023Z",
               "EditorCaption": ""
             }
           ]
