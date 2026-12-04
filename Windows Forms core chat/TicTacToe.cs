@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
+using System.Text; // Added for StringBuilder
 
 namespace Windows_Forms_Chat
 {
@@ -14,38 +15,48 @@ namespace Windows_Forms_Chat
 
     public class TicTacToe
     {
-        //TODO change myTurn to false and playerTileType to blank for defaults
-        //they should be dictated by the server
-        public bool myTurn = true;
-        public TileType playerTileType = TileType.cross;
+        public bool myTurn = false; // To be set by the server to indicate if it's the player's turn - Andrew
+        public TileType playerTileType = TileType.blank; // To be set by the server to indicate the player's tile type - Andrew
         public List<Button> buttons = new List<Button>();//assuming 9 in order
         public TileType[] grid = new TileType[9];
 
+        // Converts the grid array into a string representation - Andrew
         public string GridToString()
         {
-            string s = "";
-            //TODO convert values on board to a string e.g "xox___x_o"
-
-            return s;
+            var sb = new StringBuilder();
+            foreach (TileType t in grid)
+            {
+                sb.Append(t == TileType.cross ? 'x' : t == TileType.naught ? 'o' : '_'); 
+            }
+            return sb.ToString();
         }
+
+        // Converts a string representation of the grid back into the grid array - Andrew
         public void StringToGrid(string s)
         {
-            //TODO take string s e.g "xox___x_o" and use its values to update grid and the buttons
+            for (int i = 0; i < 9 && i < s.Length; i++)
+            {
+                grid[i] = s[i] == 'x' ? TileType.cross : 
+                    s[i] == 'o' ? TileType.naught:
+                    TileType.blank;
+                if (buttons.Count >= 9)
+                    buttons[i].Text = TileTypeToString(grid[i]);
+            }
         }
 
+        // Sets the tile at the specified index to the given tile type, if valid - Andrew
         public bool SetTile(int index, TileType tileType)
         {
-            if(grid[index] == TileType.blank)
+            if (index < 0 || index > 8 || grid[index] != TileType.blank) 
+                return false;
+
+            grid[index] = tileType;
+
+            if (buttons.Count >= 9)
             {
-                grid[index] = tileType;
-                if (buttons.Count >= 9)
-                    buttons[index].Text = TileTypeToString(tileType);
-                return true;
+                buttons[index].Text = TileTypeToString(tileType);
             }
-            //else
-
             return true;
-
         }
 
         public GameState GetGameState()

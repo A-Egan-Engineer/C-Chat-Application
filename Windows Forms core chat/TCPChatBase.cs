@@ -10,7 +10,7 @@ namespace Windows_Forms_Chat
         public int port;
         public void SetChat(string str)
         {
-            chatTextBox.Invoke((Action)delegate
+            chatTextBox.BeginInvoke((Action)delegate
             {
                 chatTextBox.Text = str;
                 chatTextBox.AppendText(Environment.NewLine);
@@ -18,7 +18,7 @@ namespace Windows_Forms_Chat
         }
         public void AddToChat(string str)
         {
-            chatTextBox.Invoke((Action)delegate
+            chatTextBox.BeginInvoke((Action)delegate
             {
                 chatTextBox.AppendText(str);
                 chatTextBox.AppendText(Environment.NewLine);
