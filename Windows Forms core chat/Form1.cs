@@ -11,6 +11,8 @@ namespace Windows_Forms_Chat
         TCPChatServer server = null;
         TCPChatClient client = null;
         private Label StateLabel;
+        private string pendingAuthentication = null;
+        private string initialPassword = null;
 
         public Form1()
         {
@@ -101,6 +103,63 @@ namespace Windows_Forms_Chat
                 : "State: " + state;
             }));
         }
+        // https://learn.microsoft.com/en-us/system-center/scom/manage-working-with-sensitive-data-dotnetapps?view=sc-om-2025
+        // Starts authentication process for login, and initial password entry for registration - Andrew
+        private bool StartPasswordEntry(string input)
+        {
+            string[] parts = input.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0) return false;
+
+            string command = parts[0].ToLower();
+            if (command != "!login" && command != "!register") return false;
+
+            if (parts.Length != 2)
+            {
+                ChatTextBox.AppendText("Type only " + command + " <username>. You will be asked for the password."
+                                       + Environment.NewLine);
+                TypeTextBox.Clear();
+                return true;
+            }
+
+            pendingAuthentication = command + " " + parts[1];
+            TypeTextBox.Clear();
+            TypeTextBox.UseSystemPasswordChar = true; // Enable password masking (https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.textbox.passwordchar?view=windowsdesktop-11.0&viewFallbackFrom=netcore-3.1#system-windows-forms-textbox-passwordchar)
+            ChatTextBox.AppendText("Enter your password (Esc to cancel):" + Environment.NewLine);
+            return true;
+        }
+
+        // Handles password entry for login and registration, including password confirmation for registration - Andrew
+        private void PasswordEntry(string password)
+        {
+            bool isRegister = pendingAuthentication.StartsWith("!register");
+
+            if (isRegister && initialPassword == null)
+            {
+                initialPassword = password;
+                TypeTextBox.Clear();
+                ChatTextBox.AppendText("Confirm your password:" + Environment.NewLine);
+                return;
+            }
+            if (isRegister && password != initialPassword)
+            {
+                ChatTextBox.AppendText("Passwords did not match. Start again with !register <username>."
+                                       + Environment.NewLine);
+                FinishPasswordEntry();
+                return;
+            }
+
+            client.SendString(pendingAuthentication + " " + password);
+            FinishPasswordEntry();
+        }
+
+        // Resets password entry state and clears the text box - Andrew
+        private void FinishPasswordEntry()
+        {
+            pendingAuthentication = null;
+            initialPassword = null;
+            TypeTextBox.UseSystemPasswordChar = false;
+            TypeTextBox.Clear();
+        }
 
         // Invokes disconnect event, resets game board, and updates UI - Andrew
         private void OnClientDisconnected()
@@ -115,23 +174,40 @@ namespace Windows_Forms_Chat
             }));
         }
 
-        // Sends message to server or host, and clears the text box after sending - Andrew
+        // Sends message to server or host, and clears the text box after sending. Handles password entry when client is in login state and starting password entry - Andrew
         private void SendButton_Click(object sender, EventArgs e)
         {
+            string input = TypeTextBox.Text;
+
+            if (pendingAuthentication != null)
+            {
+                PasswordEntry(input);
+                return;
+            }
+
+            if (client != null && client.state == ClientState.Login && StartPasswordEntry(input))
+                return;
+
             if (client != null)
-                client.SendString(TypeTextBox.Text);
+                client.SendString(input);
             else if (server != null)
-                server.HostChatHandler(TypeTextBox.Text);
+                server.HostChatHandler(input);
 
             TypeTextBox.Text = "";
         }
 
-        // Added event handler for pressing enter in the text box (UX Improvement) - Andrew
+        // Added event handler for pressing enter in the text box, and Esc to cancel password entry - Andrew
         private void TypeTextBox_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
                 SendButton_Click(this, new EventArgs());
+                e.SuppressKeyPress = true;
+            }
+            else if (e.KeyCode == Keys.Escape && pendingAuthentication != null)
+            {
+                FinishPasswordEntry();
+                ChatTextBox.AppendText("Cancelled." + Environment.NewLine);
                 e.SuppressKeyPress = true;
             }
         }

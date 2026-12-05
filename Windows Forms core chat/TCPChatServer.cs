@@ -192,9 +192,7 @@ namespace Windows_Forms_Chat
             try { received = client.socket.EndReceive(AR); }
             catch (SocketException) { RemoveClient(client, "lost connection"); return; }
             catch (ObjectDisposedException) { return; }
-            // 0 bytes means the client closed the connection.
             if (received == 0) { RemoveClient(client, "disconnected"); return; }
-            // Append, then peel off every complete line (messages end with a newline).
             client.pending.Append(Encoding.ASCII.GetString(client.buffer, 0, received));
             string buffered = client.pending.ToString();
             int end;
@@ -204,7 +202,6 @@ namespace Windows_Forms_Chat
                 buffered = buffered.Substring(end + 1);
             }
             client.pending.Clear().Append(buffered);
-            // Keep listening, unless this client was removed while we processed its message.
             bool stillConnected;
             lock (stateLock) { stillConnected = clientSockets.Contains(client); }
             if (stillConnected) StartReceive(client);

@@ -7,8 +7,8 @@ namespace Windows_Forms_Chat
     {
         // Prompts user to register/login, before they can chat/play (Implementation of Assessment 2 Feedback) - Andrew
         private const string LoginPrompt =
-            "Welcome! Please log in with !login <username> <password>, " +
-            "or create an account with !register <username> <password>.";
+            "Welcome! Please log in with !login <username>, followed by your password, " +
+            "or create an account with !register <username>, followed by the password you would like to set.";
 
         // Processes a message from a client, either a command or regular chat messages (Switch case for commands, instead of if-else under ReceiveCallback) - Andrew
         private void ProcessMessage(ClientSocket c, string text)

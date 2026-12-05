@@ -1,8 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Data.SQLite;
+using System;
+using System.Security.Cryptography;
 
 namespace Windows_Forms_Chat
 {
+    // https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqliteconnection?view=msdata-sqlite-1.0.0
+    // https://www.tutorialspoint.com/sqlite/sqlite_syntax.htm
     public class UserDatabase
     {
         private readonly string connectionString;
@@ -33,11 +37,32 @@ namespace Windows_Forms_Chat
                 using var cmd = new SQLiteCommand(
                 "INSERT INTO Users (Username, Password) VALUES (@u, @p)", con);
                 cmd.Parameters.AddWithValue("@u", user);
-                cmd.Parameters.AddWithValue("@p", pass);
+                cmd.Parameters.AddWithValue("@p", HashPassword(pass));
                 cmd.ExecuteNonQuery();
                 return true;
             }
             catch (SQLiteException) { return false; }
+        }
+
+        // Hashes passwords using PBKDF2 with SHA256, over 100,000 iterations (https://www.rfc-editor.org/info/rfc2898/ && https://www.rfc-editor.org/info/rfc6234/) - Andrew
+        private static string HashPassword(string password)
+        {
+            byte[] salt = new byte[16];
+            using (var rng = RandomNumberGenerator.Create()) rng.GetBytes(salt);
+            var kdf = new Rfc2898DeriveBytes(password, salt, 100000, HashAlgorithmName.SHA256); // https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.rfc2898derivebytes?view=netcore-3.1
+            byte[] hash = kdf.GetBytes(32);
+            return Convert.ToBase64String(salt) + ":" + Convert.ToBase64String(hash);
+        }
+
+        // Verifies a password against a stored hash in database, using the same PBKDF2 parameters - Andrew
+        private static bool VerifyPassword(string password, string stored)
+        {
+            string[] parts = stored.Split(':');
+            byte[] salt = Convert.FromBase64String(parts[0]);
+            byte[] expected = Convert.FromBase64String(parts[1]);
+            var kdf = new Rfc2898DeriveBytes(password, salt, 100000, HashAlgorithmName.SHA256);
+            byte[] actual = kdf.GetBytes(32);
+            return CryptographicOperations.FixedTimeEquals(expected, actual);
         }
 
         // Allows the server to check if a username/password combination is valid, from the database - Andrew
@@ -49,7 +74,7 @@ namespace Windows_Forms_Chat
             "SELECT Password FROM Users WHERE Username = @u", con);
             cmd.Parameters.AddWithValue("@u", user);
             object stored = cmd.ExecuteScalar();
-            return stored != null && stored.ToString() == pass;
+            return stored != null && VerifyPassword(pass, stored.ToString());
         }
 
         // Records the result of a game in the database, updating wins/losses for the winner and loser - Andrew
