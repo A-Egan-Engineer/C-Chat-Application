@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
-using System.Text; // Added for StringBuilder
+using System.Text;
 
 namespace Windows_Forms_Chat
 {
@@ -15,9 +15,9 @@ namespace Windows_Forms_Chat
 
     public class TicTacToe
     {
-        public bool myTurn = false; // To be set by the server to indicate if it's the player's turn - Andrew
-        public TileType playerTileType = TileType.blank; // To be set by the server to indicate the player's tile type - Andrew
-        public List<Button> buttons = new List<Button>();//assuming 9 in order
+        public bool myTurn = false;
+        public TileType playerTileType = TileType.blank;
+        public List<Button> buttons = new List<Button>();
         public TileType[] grid = new TileType[9];
 
         // Converts the grid array into a string representation - Andrew
@@ -59,6 +59,7 @@ namespace Windows_Forms_Chat
             return true;
         }
 
+        // Returns the current game state based on the board - Andrew
         public GameState GetGameState()
         {
             GameState state = GameState.playing;
@@ -72,6 +73,8 @@ namespace Windows_Forms_Chat
 
             return state;
         }
+
+        // Checksk for win conditions on board axis and diagonals - Andrew
         public bool CheckForWin(TileType t)
         {
             //horizontals
@@ -101,6 +104,7 @@ namespace Windows_Forms_Chat
             return false;
         }
 
+        // Iterates through grid for draw condition, true if no blank tiles available - Andrew
         public bool CheckForDraw()
         {
             for(int i = 0; i < 9; i++)
@@ -112,6 +116,7 @@ namespace Windows_Forms_Chat
             return true;
         }
 
+        // Resets game board, and tile type to blank - Andrew
         public void ResetBoard()
         {
             for (int i = 0; i < 9; i++)
@@ -122,6 +127,7 @@ namespace Windows_Forms_Chat
             }
         }
 
+        // Checks and returns the string representation of tile types - Andrew
         public static string TileTypeToString(TileType t)
         {
             if (t == TileType.blank)

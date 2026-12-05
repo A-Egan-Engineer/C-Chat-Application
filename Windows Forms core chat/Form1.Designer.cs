@@ -1,4 +1,6 @@
-﻿namespace Windows_Forms_Chat
+﻿using System.Drawing.Text;
+
+namespace Windows_Forms_Chat
 {
     partial class Form1
     {

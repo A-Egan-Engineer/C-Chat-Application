@@ -1,14 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Net;
-using System.Net.Sockets;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 
@@ -20,13 +10,21 @@ namespace Windows_Forms_Chat
         TicTacToe ticTacToe = new TicTacToe();
         TCPChatServer server = null;
         TCPChatClient client = null;
+        private Label StateLabel;
 
         public Form1()
         {
             InitializeComponent();
 
+            StateLabel = new Label();
+            StateLabel.Name = "StateLabel";
+            StateLabel.Text = "State: Disconnected";
+            StateLabel.AutoSize = true;
+            StateLabel.Location = new System.Drawing.Point(310, 72);
+            Controls.Add(StateLabel);
         }
-        
+
+        // Null check for server and client to ensure one connection per instance - Andrew
         public bool CanHostOrJoin()
         {
             if (server == null && client == null)
@@ -35,6 +33,7 @@ namespace Windows_Forms_Chat
                 return false;
         }
 
+        // Creates server instance if passes CanHostOrJoin() check, and creates server instance - Andrew
         private void HostButton_Click(object sender, EventArgs e)
         {
             if (CanHostOrJoin())
@@ -43,9 +42,9 @@ namespace Windows_Forms_Chat
                 {
                     int port = int.Parse(MyPortTextBox.Text);
                     server = TCPChatServer.createInstance(port, ChatTextBox);
-                    //oh no, errors
+                    
                     if (server == null)
-                        throw new Exception("Incorrect port value!");//thrown exceptions should exit the try and land in next catch
+                        throw new Exception("Incorrect port value!");
 
                     server.SetupServer();
 
@@ -60,6 +59,7 @@ namespace Windows_Forms_Chat
 
         }
 
+        // Creates client instance if passes CanHostOrJoin() check - Andrew
         private void JoinButton_Click(object sender, EventArgs e)
         {
             if (CanHostOrJoin())
@@ -69,9 +69,13 @@ namespace Windows_Forms_Chat
                     int port = int.Parse(MyPortTextBox.Text);
                     int serverPort = int.Parse(serverPortTextBox.Text);
                     client = TCPChatClient.CreateInstance(port, serverPort, ServerIPTextBox.Text, ChatTextBox);
-
+                    
                     if (client == null)
-                        throw new Exception("Incorrect port value!");//thrown exceptions should exit the try and land in next catch
+                        throw new Exception("Incorrect port value!");
+
+                    client.ticTacToe = ticTacToe;
+                    client.StateChanged += OnClientStateChanged;
+                    client.Disconnected += OnClientDisconnected;
 
                     client.ConnectToServer();
 
@@ -79,13 +83,39 @@ namespace Windows_Forms_Chat
                 catch (Exception ex)
                 {
                     client = null;
-                    ChatTextBox.Text += "Error: " + ex;
+                    ChatTextBox.Text += ex.Message;
                     ChatTextBox.AppendText(Environment.NewLine);
                 }
             
             }
         }
 
+        // Invokes state change event to update UI, when playing Tic Tac Toe - Andrew
+        private void OnClientStateChanged(ClientState state)
+        {
+            if (IsDisposed) return;
+            BeginInvoke((Action)(() =>
+            {
+                StateLabel.Text = state == ClientState.Playing
+                ? "Playing as " + TicTacToe.TileTypeToString(ticTacToe.playerTileType)
+                : "State: " + state;
+            }));
+        }
+
+        // Invokes disconnect event, resets game board, and updates UI - Andrew
+        private void OnClientDisconnected()
+        {
+            if (IsDisposed) return;
+            BeginInvoke((Action)(() =>
+            {
+                client = null;
+                ticTacToe.ResetBoard();
+                ticTacToe.myTurn = false;
+                StateLabel.Text = "State: Disconnected";
+            }));
+        }
+
+        // Sends message to server or host, and clears the text box after sending - Andrew
         private void SendButton_Click(object sender, EventArgs e)
         {
             if (client != null)
@@ -93,7 +123,6 @@ namespace Windows_Forms_Chat
             else if (server != null)
                 server.HostChatHandler(TypeTextBox.Text);
 
-            // Added line to clear the textbox, once message is sent (UX Improvement) - Andrew 
             TypeTextBox.Text = "";
         }
 
@@ -107,9 +136,9 @@ namespace Windows_Forms_Chat
             }
         }
 
+        // Adds buttons to the Tic Tac Toe buttons list, so they can be updated when the game state changes - Andrew
         private void Form1_Load(object sender, EventArgs e)
         {
-            //On form loaded
             ticTacToe.buttons.Add(button1);
             ticTacToe.buttons.Add(button2);
             ticTacToe.buttons.Add(button3);
@@ -121,39 +150,15 @@ namespace Windows_Forms_Chat
             ticTacToe.buttons.Add(button9);
         }
 
+        // Attempts game move, if players turn and tile blank - Andrew
         private void AttemptMove(int i)
         {
-            if (ticTacToe.myTurn)
-            {
-                bool validMove = ticTacToe.SetTile(i, ticTacToe.playerTileType);
-                if (validMove)
-                {
-                    //tell server about it
-                    //ticTacToe.myTurn = false;//call this too when ready with server
-                }
-                //example, do something similar from server
-                GameState gs = ticTacToe.GetGameState();
-                if (gs == GameState.crossWins)
-                {
-                    ChatTextBox.AppendText("X wins!");
-                    ChatTextBox.AppendText(Environment.NewLine);
-                    ticTacToe.ResetBoard();
-                }
-                if (gs == GameState.naughtWins)
-                {
-                    ChatTextBox.AppendText(") wins!");
-                    ChatTextBox.AppendText(Environment.NewLine);
-                    ticTacToe.ResetBoard();
-                }
-                if (gs == GameState.draw)
-                {
-                    ChatTextBox.AppendText("Draw!");
-                    ChatTextBox.AppendText(Environment.NewLine);
-                    ticTacToe.ResetBoard();
-                }
-            }
+            if (client == null || !ticTacToe.myTurn || ticTacToe.grid[i] != TileType.blank) return;
+            ticTacToe.myTurn = false;
+            client.SendString("!move " + i);
         }
 
+        // Event handlers for Tic Tac Toe buttons - Andrew
         private void button1_Click(object sender, EventArgs e)
         {
             AttemptMove(0);

@@ -8,6 +8,8 @@ namespace Windows_Forms_Chat
     {
         public TextBox chatTextBox;
         public int port;
+
+        // Sets the chat text box for the instance - Andrew
         public void SetChat(string str)
         {
             chatTextBox.BeginInvoke((Action)delegate
@@ -16,6 +18,8 @@ namespace Windows_Forms_Chat
                 chatTextBox.AppendText(Environment.NewLine);
             });
         }
+
+        // Appends a message to the chat text box for the instance - Andrew
         public void AddToChat(string str)
         {
             chatTextBox.BeginInvoke((Action)delegate
