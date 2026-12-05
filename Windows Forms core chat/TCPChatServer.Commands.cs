@@ -121,7 +121,7 @@ namespace Windows_Forms_Chat
 
         private void HandleAbout(ClientSocket c)
         {
-
+            Send(c, "Host: This is a simple chat server MVP that was provided by Torrens University Australia for NDS203 Networking and Databases.It allows multiple clients to connect and chat with each other via TCP / IP, and play Tic Tac Toe. It was co - developed by Andrew Egan in 2026");
         }
 
         // Lists connected users when called, sorted aplhabetically - Andrew
